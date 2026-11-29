@@ -1,6 +1,6 @@
 
 from django import forms
-from .models import Student, Teacher, Course
+from .models import Student, Teacher, Course, Attendance
 
 
 # Student Form
@@ -47,3 +47,22 @@ class CourseForm(forms.ModelForm):
             'duration',
             'teacher',
         ]
+        
+
+# Attendance Form
+class AttendanceForm(forms.ModelForm):
+    class Meta:
+        model = Attendance
+        fields = [
+            'student',
+            'course',
+            'date',
+            'status',
+            'remarks',
+        ]
+        
+        widgets = {
+            'date': forms.DateInput(
+                attrs={'type': 'date'}
+            ),
+        }

@@ -41,3 +41,42 @@ class Course(models.Model):
     def __str__(self):
         return self.course_name
     
+    
+# Attendance model
+
+class Attendance(models.Model):
+    
+    STATUS_CHOICES = [
+        ('Present', 'Present'),
+        ('Absent', 'Absent'),
+        ('Late', 'Late'),
+    ]
+    
+    student = models.ForeignKey(
+        Student,
+        on_delete=models.CASCADE,
+        related_name='attendance_records'
+    )
+    
+    course = models.ForeignKey(
+        Course,
+        on_delete=models.CASCADE,
+        related_name='attendance_records'
+    )
+    
+    date = models.DateField()
+    
+    status = models.CharField(
+        max_length=10,
+        choices=STATUS_CHOICES
+    )
+    
+    remarks = models.TextField(blank=True)
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        unique_together = ('student', 'course', 'date')
+        
+    def __str__(self):
+        return f"{self.student.full_name} - {self.course.course_name} - {self.stauts}"

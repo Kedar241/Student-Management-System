@@ -1,0 +1,85 @@
+
+{% extends 'students/base.html' %}
+
+{% block title %}Attendance | StudentMS{% endblock %}
+{% block page_heading %}Attendance{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Attendance Management</h2>
+        <p>Track and manage student attendance records.</p>
+    </div>
+
+    <a href="{% url 'attendance_create' %}" class="btn btn-primary">
+        + Mark Attendance
+    </a>
+</div>
+
+<div class="content-card">
+
+    <div class="table-header">
+        <h2>All Attendance Records</h2>
+        <span>{{ attendances|length }} Records</span>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Remarks</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for attendance in attendances %}
+            <tr>
+                <td>#{{ attendance.id }}</td>
+                <td><strong>{{ attendance.student.full_name }}</strong></td>
+                <td>{{ attendance.course.course_name }}</td>
+                <td>{{ attendance.date|date:"M d, Y" }}</td>
+                <td>
+                 {% if attendance.status == 'Present' %}
+                <span class="status-badge status-present">Present</span>
+
+                {% elif attendance.status == 'Absent' %}
+                <span class="status-badge status-absent">Absent</span>
+
+                {% elif attendance.status == 'Late' %}
+                <span class="status-badge status-late">Late</span>
+                {% endif %}
+                </td>
+                <td>{{ attendance.remarks|default:"-" }}</td>
+                <td>
+                    <a href="{% url 'attendance_update' attendance.id %}"
+                       class="btn btn-edit">Edit</a>
+
+                    <a href="{% url 'attendance_delete' attendance.id %}"
+                       class="btn btn-delete">Delete</a>
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="7" class="empty-state">
+                    No attendance records found.
+                    <br><br>
+                    <a href="{% url 'attendance_create' %}"
+                       class="btn btn-primary">
+                        Mark First Attendance
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

@@ -683,3 +683,132 @@ tbody tr:hover {
     }
 }
 
+
+/* =========================================
+   MODERN TOPBAR DESIGN
+========================================= */
+
+.topbar {
+    min-height: 72px;
+    padding: 0 32px;
+    background: #ffffff;
+    border-bottom: 1px solid #e9edf4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+/* Topbar heading */
+
+.topbar-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.topbar-subtitle {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    color: #929bb0;
+}
+
+.topbar-heading h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #172033;
+}
+
+/* Profile section */
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #e8eaff;
+    color: #4f46e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.profile-info strong {
+    font-size: 14px;
+    color: #172033;
+}
+
+.profile-info small {
+    font-size: 12px;
+    color: #8994a8;
+}
+
+/* Logout button */
+
+.logout-btn {
+    width: 44px;
+    height: 44px;
+    margin-left: 10px;
+    border: 1px solid #e5e9f2;
+    border-radius: 12px;
+    background: #f7f8fc;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+/* Responsive topbar */
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .topbar-subtitle {
+        display: none;
+    }
+
+    .topbar-heading h3 {
+        font-size: 16px;
+    }
+
+    .admin-profile {
+        gap: 8px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .logout-btn {
+        margin-left: 2px;
+    }
+}
+

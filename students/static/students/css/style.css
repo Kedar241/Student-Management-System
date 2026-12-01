@@ -812,3 +812,295 @@ tbody tr:hover {
     }
 }
 
+.student-name-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.student-name-link:hover {
+    color: #6366f1;
+}
+
+
+/* =========================================
+   10. STUDENT PROFILE DESIGN
+========================================= */
+
+.student-profile-card {
+    margin-bottom: 25px;
+}
+
+.profile-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-avatar-large {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #e8eaff;
+    color: #4f46e5;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.profile-title h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.profile-title p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.profile-info-table th {
+    width: 190px;
+}
+
+/* =========================================
+   11. ACADEMIC PERFORMANCE
+========================================= */
+
+.academic-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2fr;
+    gap: 20px;
+    margin: 22px 0;
+}
+
+.percentage-card {
+    background: linear-gradient(135deg, #3730a3, #6366f1);
+    color: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px #4f46e522;
+}
+
+.percentage-card .percentage-label {
+    color: #e0e7ff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.percentage-number {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 13px 0;
+}
+
+.percentage-description {
+    color: #e0e7ff;
+    font-size: 12px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #ffffff40;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #ffffff;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.academic-info-card {
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.academic-info-card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.academic-info-card strong {
+    font-size: 27px;
+    color: #172033;
+}
+
+.academic-info-card small {
+    color: #94a3b8;
+    margin-top: 7px;
+}
+
+/* =========================================
+   12. RESULTS MANAGEMENT
+========================================= */
+
+.results-card {
+    margin-bottom: 25px;
+}
+
+.results-card table {
+    min-width: 750px;
+}
+
+.results-card td,
+.results-card th {
+    white-space: nowrap;
+}
+
+.result-marks {
+    font-weight: 700;
+    color: #172033;
+}
+
+.result-percentage {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.result-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.btn-small {
+    padding: 7px 11px;
+    font-size: 12px;
+}
+
+.btn-delete {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn-delete:hover {
+    background: #fecaca;
+}
+
+.btn-secondary {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+    color: #172033;
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: white;
+    padding: 11px 18px;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+.results-count {
+    background: #ede9fe;
+    color: #6d28d9;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   13. RESPONSIVE PROFILE AND RESULTS
+========================================= */
+
+@media (max-width: 850px) {
+    .academic-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-title {
+        align-items: flex-start;
+    }
+
+    .profile-info-table th {
+        width: auto;
+    }
+
+    .percentage-number {
+        font-size: 30px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+}
+
+/* Attendance Statistics Colors */
+.academic-info-card small {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.academic-info-card .attendance-present {
+    color: #16a34a;
+}
+
+.academic-info-card .attendance-late {
+    color: #d97706;
+}
+
+.academic-info-card .attendance-absent {
+    color: #dc2626;
+}
+
+/* Attendance History Status Badges */
+.attendance-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-present {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.badge-late {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.badge-absent {
+    color: #b91c1c;
+    background: #fee2e2;
+}

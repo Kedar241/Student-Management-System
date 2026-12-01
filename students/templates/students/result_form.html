@@ -1,0 +1,50 @@
+
+{% extends 'students/base.html' %}
+
+{% block title %}{{ title }} | StudentMS{% endblock %}
+{% block page_heading %}Results Management{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>{{ title }}</h2>
+        <p>Enter and manage student examination results.</p>
+    </div>
+
+    <a href="{% url 'result_list' %}" class="btn-secondary">
+        ← Back to Results
+    </a>
+</div>
+
+<div class="form-container">
+
+    <div style="margin-bottom:25px;">
+        <h2 style="font-size:19px; margin-bottom:8px;">
+            Examination Information
+        </h2>
+
+        <p style="font-size:13px; color:#94a3b8;">
+            Complete the following details to save the examination result.
+        </p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                Save Result
+            </button>
+
+            <a href="{% url 'result_list' %}" class="btn-secondary">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

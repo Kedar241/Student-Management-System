@@ -1,0 +1,307 @@
+
+{% extends 'students/base.html' %}
+
+{% block title %}{{ student.full_name }} | StudentMS{% endblock %}
+{% block page_heading %}Student Profile{% endblock %}
+
+{% block content %}
+
+<!-- Page Heading -->
+<div class="page-heading">
+    <div>
+        <h2>Student Profile</h2>
+        <p>Personal information and academic performance.</p>
+    </div>
+
+    <a href="{% url 'student_list' %}" class="btn-secondary">
+        ← Back to Students
+    </a>
+</div>
+
+<!-- Personal Information -->
+<div class="content-card student-profile-card">
+
+    <div class="table-header">
+        <div class="profile-title">
+            <div class="profile-avatar-large">
+                {{ student.full_name|first|upper }}
+            </div>
+
+            <div>
+                <h2>{{ student.full_name }}</h2>
+                <p>Student ID: #{{ student.id }}</p>
+            </div>
+        </div>
+
+        <a href="{% url 'student_update' student.id %}"
+           class="btn btn-edit">
+            Edit Student
+        </a>
+    </div>
+
+    <table class="profile-info-table">
+        <tbody>
+            <tr>
+                <th>Full Name</th>
+                <td>{{ student.full_name }}</td>
+            </tr>
+            <tr>
+                <th>Email Address</th>
+                <td>{{ student.email }}</td>
+            </tr>
+            <tr>
+                <th>Phone Number</th>
+                <td>{{ student.phone_number|default:"Not provided" }}</td>
+            </tr>
+            <tr>
+                <th>Date of Birth</th>
+                <td>{{ student.date_of_birth|date:"M d, Y"|default:"Not provided" }}</td>
+            </tr>
+            <tr>
+                <th>Address</th>
+                <td>{{ student.address|default:"Not provided" }}</td>
+            </tr>
+            <tr>
+                <th>Enrollment Date</th>
+                <td>{{ student.enrollment_date|date:"M d, Y" }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<!-- Academic Performance -->
+<div class="content-card results-card">
+
+    <div class="table-header">
+        <div>
+            <h2>Academic Performance</h2>
+            <p style="color:#94a3b8; font-size:12px; margin-top:5px;">
+                Overview of examination results
+            </p>
+        </div>
+
+        <span class="results-count">
+            {{ results|length }} Results
+        </span>
+    </div>
+
+    {% with percentage=student.overall_percentage %}
+
+    <div class="academic-summary">
+
+        <!-- Overall Percentage -->
+        <div class="percentage-card">
+            <div class="percentage-label">
+                Overall Percentage
+            </div>
+
+            {% if percentage != None %}
+                <div class="percentage-number">
+                    {{ percentage }}%
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="width: {{ percentage }}%;">
+                    </div>
+                </div>
+
+                <div class="percentage-description">
+                    Combined performance across all recorded results
+                </div>
+            {% else %}
+                <div class="percentage-number">N/A</div>
+                <div class="percentage-description">
+                    No marks available to calculate a percentage
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Results Summary -->
+        <div class="academic-info-card">
+            <h3>Total Examination Records</h3>
+            <strong>{{ results|length }}</strong>
+            <small>Recorded examination results for this student</small>
+        </div>
+
+    </div>
+
+    {% endwith %}
+
+    <!-- Results Table -->
+    <div class="table-header">
+        <h2>Examination Details</h2>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Exam Name</th>
+                <th>Marks Obtained</th>
+                <th>Total Marks</th>
+                <th>Percentage</th>
+                <th>Exam Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for result in results %}
+            <tr>
+                <td><strong>{{ result.course.course_name }}</strong></td>
+                <td>{{ result.exam_name }}</td>
+                <td>{{ result.marks_obtained }}</td>
+                <td>{{ result.total_marks }}</td>
+                <td>
+                    <span class="result-percentage">
+                        {{ result.percentage|floatformat:2 }}%
+                    </span>
+                </td>
+                <td>{{ result.exam_date|date:"M d, Y" }}</td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="6" class="empty-state">
+                    No examination results available for this student yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<!-- Attendance Overview -->
+<div class="content-card results-card">
+
+    <div class="table-header">
+        <div>
+            <h2>Attendance Overview</h2>
+            <p style="color:#94a3b8; font-size:12px; margin-top:5px;">
+                Summary of the student's attendance records
+            </p>
+        </div>
+    </div>
+
+    <div class="academic-summary">
+
+        <!-- Attendance Percentage -->
+        <div class="percentage-card">
+
+            <span class="percentage-label">
+                Attendance Percentage
+            </span>
+
+            <div class="percentage-number">
+                {{ student.attendance_percentage }}%
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill"
+                     style="width: {{ student.attendance_percentage }}%;">
+                </div>
+            </div>
+
+            <p class="percentage-description">
+                Present and Late records are counted as attended.
+            </p>
+
+        </div>
+
+        <!-- Attendance Statistics -->
+        <div class="academic-info-card">
+
+            <h3>Total Attendance Records</h3>
+            <strong>{{ total_attendance }}</strong>
+
+            <small class="attendance-present">
+                Present: {{ present_count }}
+            </small>
+
+            <small class="attendance-late">
+                Late: {{ late_count }}
+            </small>
+
+            <small class="attendance-absent">
+                Absent: {{ absent_count }}
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Attendance History -->
+<div class="content-card results-card">
+
+    <div class="table-header">
+        <div>
+            <h2>Attendance History</h2>
+            <p style="color:#94a3b8; font-size:12px; margin-top:5px;">
+                Detailed attendance records for this student
+            </p>
+        </div>
+
+        <span class="results-count">
+            {{ attendance_records|length }} Records
+        </span>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Course</th>
+                <th>Status</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for record in attendance_records %}
+            <tr>
+                <td>{{ record.date|date:"M d, Y" }}</td>
+
+                <td>
+                    <strong>{{ record.course.course_name }}</strong>
+                </td>
+
+                <td>
+                    {% if record.status == 'Present' %}
+                        <span class="attendance-badge badge-present">
+                            Present
+                        </span>
+                    {% elif record.status == 'Late' %}
+                        <span class="attendance-badge badge-late">
+                             Late
+                         </span>
+                    {% elif record.status == 'Absent' %}
+                        <span class="attendance-badge badge-absent">
+                            Absent
+                        </span>
+                     {% endif %}
+                </td>
+
+                <td>
+                    {{ record.remarks|default:"—" }}
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="4" class="empty-state">
+                    No attendance records available for this student yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+
+{% endblock %}

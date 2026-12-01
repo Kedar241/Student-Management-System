@@ -1,0 +1,87 @@
+
+{% extends 'students/base.html' %}
+
+{% block title %}Delete Result | StudentMS{% endblock %}
+{% block page_heading %}Delete Result{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Delete Examination Result</h2>
+        <p>Review the information before deleting this record.</p>
+    </div>
+
+    <a href="{% url 'result_list' %}" class="btn-secondary">
+        ← Back to Results
+    </a>
+</div>
+
+<div class="form-container">
+
+    <div style="text-align:center; margin-bottom:25px;">
+        <div style="
+            width:65px;
+            height:65px;
+            background:#fee2e2;
+            color:#dc2626;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:28px;
+            margin:0 auto 15px;">
+            !
+        </div>
+
+        <h2 style="font-size:21px; margin-bottom:10px;">
+            Are you sure?
+        </h2>
+
+        <p style="color:#94a3b8; font-size:13px;">
+            You are about to permanently delete this examination result.
+        </p>
+    </div>
+
+    <table>
+        <tbody>
+            <tr>
+                <th>Student</th>
+                <td>{{ result.student.full_name }}</td>
+            </tr>
+            <tr>
+                <th>Course</th>
+                <td>{{ result.course.course_name }}</td>
+            </tr>
+            <tr>
+                <th>Exam</th>
+                <td>{{ result.exam_name }}</td>
+            </tr>
+            <tr>
+                <th>Marks</th>
+                <td>{{ result.marks_obtained }} / {{ result.total_marks }}</td>
+            </tr>
+            <tr>
+                <th>Exam Date</th>
+                <td>{{ result.exam_date|date:"M d, Y" }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">
+                Yes, Delete Result
+            </button>
+
+            <a href="{% url 'result_list' %}" class="btn-secondary">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

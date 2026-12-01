@@ -63,8 +63,9 @@
         </a>
 
         <!-- Results -->
-        <a href="#" class="menu-link">
-            <span class="menu-icon">▣</span>
+       <a href="{% url 'result_list' %}"
+        class="menu-link {% if request.resolver_match.url_name == 'result_list' or request.resolver_match.url_name == 'result_create' or request.resolver_match.url_name == 'result_update' or request.resolver_match.url_name == 'result_delete' %}active{% endif %}">
+        <span class="menu-icon">▣</span>
             Results
         </a>
 

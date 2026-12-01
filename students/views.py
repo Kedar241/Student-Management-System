@@ -2,30 +2,53 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
 
-from .models import Student, Teacher, Course, Attendance
-from .forms import StudentForm, TeacherForm, CourseForm, AttendanceForm
+from .models import Student, Teacher, Course, Attendance, Result
+from .forms import StudentForm, TeacherForm, CourseForm, AttendanceForm, ResultForm
 
 
 # HOME: Display dashboard
-
 @login_required
 def home(request):
+
+    # Total records
     total_students = Student.objects.count()
     total_teachers = Teacher.objects.count()
     total_courses = Course.objects.count()
     total_attendance = Attendance.objects.count()
+    total_results = Result.objects.count()
 
-    recent_students = Student.objects.order_by('-enrollment_date')[:5]
+    # Calculate average result percentage
+    average_percentage = 0
+
+    if total_results > 0:
+        average_percentage = sum(
+            result.percentage()
+            for result in Result.objects.all()
+        ) / total_results
+
+    # Get five recently enrolled students
+    recent_students = Student.objects.order_by(
+        '-enrollment_date'
+    )[:5]
+
+    # Get five most recent examination results
+    recent_results = Result.objects.select_related(
+        'student', 'course'
+    ).order_by('-exam_date')[:5]
 
     context = {
         'total_students': total_students,
         'total_teachers': total_teachers,
         'total_courses': total_courses,
         'total_attendance': total_attendance,
+        'total_results': total_results,
+        'average_percentage': round(average_percentage, 2),
         'recent_students': recent_students,
+        'recent_results': recent_results,
     }
 
     return render(request, 'students/home.html', context)
+
 
 
 
@@ -81,6 +104,51 @@ def student_update(request, pk):
     })
 
 
+# STUDENT DETAILS
+@login_required
+def student_detail(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+
+    results = student.results.select_related(
+        'course'
+    ).order_by('exam_date')
+    
+    # Attendance History
+    attendance_records = student.attendance_records.select_related(
+        'course'
+    ).order_by('-date')
+
+    # Attendance Statistics
+    present_count = student.attendance_records.filter(
+        status='Present'
+    ).count()
+
+    late_count = student.attendance_records.filter(
+        status='Late'
+    ).count()
+
+    absent_count = student.attendance_records.filter(
+        status='Absent'
+    ).count()
+
+    total_attendance = student.total_attendance
+
+    context = {
+        'student': student,
+        'results': results,
+        'attendance_records': attendance_records,
+        'present_count': present_count,
+        'late_count': late_count,
+        'absent_count': absent_count,
+        'total_attendance': total_attendance,
+    }
+
+    return render(
+        request,
+        'students/student_detail.html',
+        context
+    )
+
 # DELETE: Remove a student
 @login_required
 def student_delete(request, pk):
@@ -94,7 +162,7 @@ def student_delete(request, pk):
     return render(request, 'students/student_confirm_delete.html', {
         'student': student
     })
-    
+
 
 # USER REGISTRATION
 def register(request):
@@ -313,4 +381,84 @@ def attendance_delete(request, pk):
         request,
         'students/attendance_confirm_delete.html',
         {'attendance': attendance}
+    )
+    
+# RESULT MANAGEMENT
+# RESULT : Display all results
+@login_required
+def result_list(request):
+    
+    results = Result.objects.select_related(
+        'student', 'course'
+    ).all().order_by('-exam_date')
+    
+    return render(
+        request,
+        'students/result_list.html',
+        {'results': results}
+    )
+    
+# RESULT : ADD new result
+@login_required
+def result_create(request):
+    
+    if request.method == 'POST':
+        form = ResultForm(request.POST)
+        
+        if form.is_valid():
+            form.save()
+            return redirect('result_list')
+        
+    else:
+        form = ResultForm()
+        
+    return render(
+        request,
+        'students/result_form.html',
+        {
+            'form': form,
+            'title': 'Add Student Result'
+        }
+    )
+    
+    
+# RESULT : Update Result
+@login_required
+def result_update(request, pk):
+    
+    result = get_object_or_404(Result, pk=pk)
+    
+    if request.method == 'POST':
+        form = ResultForm(request.POST, instance=result)
+        
+        if form.is_valid():
+            form.save()
+            return redirect('result_list')
+        
+    else:
+        form = ResultForm(instance=result)
+        
+    return render(
+        request,
+        'students/result_form.html',
+        {
+            'form': form,
+            'title': 'Update Student Result'
+        }
+    )
+    
+# RESULT : Delete Result
+@login_required
+def result_delete(request, pk):
+    
+    result = get_object_or_404(Result, pk=pk)
+    
+    if request.method == 'POST':
+        result.delete()
+        return redirect('result_list')
+    
+    return render(
+        request,
+        'students/result_confirm_delete.html',
+        {'result': result}
     )

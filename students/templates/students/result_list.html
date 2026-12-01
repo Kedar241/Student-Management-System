@@ -1,0 +1,102 @@
+
+{% extends 'students/base.html' %}
+
+{% block title %}Student Results | StudentMS{% endblock %}
+{% block page_heading %}Results Management{% endblock %}
+
+{% block content %}
+
+<!-- Page Heading -->
+<div class="page-heading">
+    <div>
+        <h2>Student Results</h2>
+        <p>Manage and monitor student examination performance.</p>
+    </div>
+
+    <a href="{% url 'result_create' %}" class="btn btn-primary">
+        + Add New Result
+    </a>
+</div>
+
+<!-- Results Table -->
+<div class="content-card results-card">
+
+    <div class="table-header">
+        <h2>All Examination Results</h2>
+
+        <span class="results-count">
+            {{ results|length }} Records
+        </span>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Exam</th>
+                <th>Marks</th>
+                <th>Percentage</th>
+                <th>Exam Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for result in results %}
+            <tr>
+                <td>
+                    <strong>{{ result.student.full_name }}</strong>
+                </td>
+
+                <td>{{ result.course.course_name }}</td>
+
+                <td>{{ result.exam_name }}</td>
+
+                <td>
+                    <span class="result-marks">
+                        {{ result.marks_obtained }} / {{ result.total_marks }}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="result-percentage">
+                        {{ result.percentage|floatformat:2 }}%
+                    </span>
+                </td>
+
+                <td>{{ result.exam_date|date:"M d, Y" }}</td>
+
+                <td>
+                    <div class="result-actions">
+                        <a href="{% url 'result_update' result.pk %}"
+                           class="btn btn-edit btn-small">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'result_delete' result.pk %}"
+                           class="btn btn-delete btn-small">
+                            Delete
+                        </a>
+                    </div>
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="7" class="empty-state">
+                    No results available yet.
+                    <br><br>
+                    <a href="{% url 'result_create' %}"
+                       class="btn btn-primary">
+                        Add Your First Result
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

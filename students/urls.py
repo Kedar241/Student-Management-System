@@ -15,6 +15,7 @@ urlpatterns = [
     path('students/add/', views.student_create, name='student_create'),
     path('students/<int:pk>/edit/', views.student_update, name='student_update'),
     path('students/<int:pk>/delete/', views.student_delete, name='student_delete'),
+    path('students/<int:pk>/', views.student_detail, name='student_detail'),
 
     # Teacher Management
     path('teachers/', views.teacher_list, name='teacher_list'),
@@ -33,5 +34,11 @@ urlpatterns = [
     path('attendance/add/', views.attendance_create, name='attendance_create'),
     path('attendance/<int:pk>/edit/', views.attendance_update, name='attendance_update'),
     path('attendance/<int:pk>/delete/', views.attendance_delete, name='attendance_delete'),
+    
+    # Result URLs
+    path('results/', views.result_list, name='result_list'),
+    path('results/add/', views.result_create, name='result_create'),
+    path('results/<int:pk>/edit/', views.result_update, name='result_update'),
+    path('results/<int:pk>/delete/', views.result_delete, name='result_delete'),
 ]
 

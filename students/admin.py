@@ -1,7 +1,8 @@
 from django.contrib import admin
-from .models import Student, Teacher, Course, Attendance
+from .models import Student, Teacher, Course, Attendance, Result
 
 admin.site.register(Student)
 admin.site.register(Teacher)
 admin.site.register(Course)
 admin.site.register(Attendance)
+admin.site.register(Result)

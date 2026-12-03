@@ -1179,3 +1179,28 @@ tbody tr:hover {
     background: #f1f5f9;
     cursor: not-allowed;
 }
+
+/* Student Action Buttons */
+.student-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Export Button */
+.btn-export {
+    background: #16a34a;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.btn-export:hover {
+    background: #15803d;
+    color: white;
+}

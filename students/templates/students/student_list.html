@@ -13,9 +13,18 @@
         <p>Manage and organize all registered students.</p>
     </div>
 
-    <a href="{% url 'student_create' %}" class="btn btn-primary">
-        + Add New Student
-    </a>
+    <div class="student-action-buttons">
+
+        <a href="{% url 'export_students' %}"
+           class="btn btn-export">
+            ↓ Export Students
+        </a>
+
+        <a href="{% url 'student_create' %}" class="btn btn-primary">
+            + Add New Student
+        </a>
+
+    </div>
 </div>
 
 

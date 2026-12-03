@@ -1,3 +1,5 @@
+import csv
+from django.http import HttpResponse
 from django.core.paginator import Paginator
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
@@ -483,3 +485,45 @@ def result_delete(request, pk):
         'students/result_confirm_delete.html',
         {'result': result}
     )
+    
+    
+# EXPORT STUDENTS TO CSV
+@login_required
+def export_students(request):
+
+    students = Student.objects.all().order_by('id')
+
+    response = HttpResponse(
+        content_type='text/csv'
+    )
+
+    response['Content-Disposition'] = (
+        'attachment; filename="students.csv"'
+    )
+
+    writer = csv.writer(response)
+
+    # CSV Column Headings
+    writer.writerow([
+        'Student ID',
+        'Full Name',
+        'Email',
+        'Phone Number',
+        'Date of Birth',
+        'Address',
+        'Enrollment Date',
+    ])
+
+    # Student Records
+    for student in students:
+        writer.writerow([
+            student.id,
+            student.full_name,
+            student.email,
+            student.phone_number,
+            student.date_of_birth,
+            student.address,
+            student.enrollment_date,
+        ])
+
+    return response

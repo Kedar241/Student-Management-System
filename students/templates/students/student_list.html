@@ -27,6 +27,29 @@
         <span>{{ students|length }} Students</span>
     </div>
 
+    <!-- Student Search -->
+    <form method="GET" action="{% url 'student_list' %}" class="student-search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by name, email, or phone..."
+            value="{{ search_query }}"
+        >
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        {% if search_query %}
+            <a href="{% url 'student_list' %}" class="btn btn-secondary">
+                Clear
+            </a>
+        {% endif %}
+
+    </form>
+
+
     <table>
 
         <!-- Table Headings -->
@@ -112,7 +135,53 @@
 
         </tbody>
 
-    </table>
+        </table>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <div class="pagination-container">
+
+        {% if page_obj.has_previous %}
+            <a href="?search={{ search_query|urlencode }}&page={{ page_obj.previous_page_number }}"
+               class="pagination-btn">
+                ← Previous
+            </a>
+        {% else %}
+            <span class="pagination-btn disabled">
+                ← Previous
+            </span>
+        {% endif %}
+
+        <div class="pagination-pages">
+            {% for num in page_obj.paginator.page_range %}
+
+                {% if page_obj.number == num %}
+                    <span class="pagination-number active">
+                        {{ num }}
+                    </span>
+                {% else %}
+                    <a href="?search={{ search_query|urlencode }}&page={{ num }}"
+                       class="pagination-number">
+                        {{ num }}
+                    </a>
+                {% endif %}
+
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_next %}
+            <a href="?search={{ search_query|urlencode }}&page={{ page_obj.next_page_number }}"
+               class="pagination-btn">
+                Next →
+            </a>
+        {% else %}
+            <span class="pagination-btn disabled">
+                Next →
+            </span>
+        {% endif %}
+
+    </div>
+    {% endif %}
 
 </div>
 
